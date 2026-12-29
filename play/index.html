@@ -3,14 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Long Haul Home: Pre-register on Google Play</title>
-<meta name="description" content="Pre-register for Long Haul Home, a cozy off-road delivery game, on Google Play.">
-<link rel="canonical" href="https://play.google.com/store/apps/details?id=com.scripart.longhaulhome">
-<meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&amp;referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial">
-<script>location.replace("https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial")</script>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2rem 1.25rem;color:#1c2b2e;background:#fff9ee}a{color:#a5491f}</style>
+<meta name="description" content="Long Haul Home, a free off-road delivery game for Android.">
+<meta property="og:title" content="Long Haul Home on Google Play">
+<meta property="og:image" content="https://longhaulhome.github.io/play/cover.jpg">
+<title>Long Haul Home on Google Play</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b2530;color:#fff6e0;font:18px/1.5 system-ui,sans-serif;text-align:center}
+img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+main{max-width:26rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 .5rem}
+p{margin:0 0 1.5rem}
+a,button{display:block;width:100%;min-height:52px;margin:0 0 .875rem;padding:.75rem 1rem;border-radius:12px;font:600 1.0625rem/1.5 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.main{background:#f2a63b;color:#1b2530;font-size:1.25rem;padding:1rem}
+.other{background:none;color:#fff6e0;border:1px solid #7f8d99}
+a:focus-visible,button:focus-visible{outline:3px solid #fff6e0;outline-offset:3px}
+small{display:block;margin:1.25rem 0 .75rem;font-size:1rem}
+</style>
 </head>
 <body>
-<p>Taking you to Long Haul Home on Google Play. If nothing happens, <a href="https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&amp;referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial">open the store page</a>.</p>
+<img src="cover.jpg" width="1024" height="500" alt="Long Haul Home: a snowy red truck in front of a log cabin">
+<main>
+<h1>Free off-road delivery game</h1>
+<p>Free for Android. Tap the button to get it on Google Play.</p>
+<a class="main" id="app" href="https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&amp;referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial">Open in Google Play</a>
+<small>Nothing happened? Try one of these:</small>
+<a class="other" id="market" href="https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&amp;referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial">Open the Play Store app</a>
+<a class="other" href="https://play.google.com/store/apps/details?id=com.scripart.longhaulhome&amp;referrer=utm_source%3Dshortlink%26utm_medium%3Dsocial">Open the store page</a>
+<button class="other" id="copy" type="button">Copy the link</button>
+</main>
+<script>
+// Instagram's built-in browser can block plain Play links, so Android gets links that name the Play Store app.
+var id="com.scripart.longhaulhome",ref="utm_source%3Dshortlink%26utm_medium%3Dsocial",web="https://play.google.com/store/apps/details?id="+id;
+if(/Android/i.test(navigator.userAgent)){
+  document.getElementById("app").href="intent://details?id="+id+"&referrer="+ref+"#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="+encodeURIComponent(web+"&referrer="+ref)+";end";
+  document.getElementById("market").href="market://details?id="+id+"&referrer="+ref;
+}
+document.getElementById("copy").onclick=function(){
+  var b=this;
+  function ok(){b.textContent="Copied. Paste it in Chrome"}
+  function old(){prompt("Copy this link and open it in Chrome:",web)}
+  if(navigator.clipboard)navigator.clipboard.writeText(web).then(ok,old);else old();
+};
+</script>
 </body>
 </html>
